@@ -46,7 +46,8 @@ import android.provider.MediaStore
 import androidx.annotation.RequiresApi
 
 
-
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.sp
 
 /*
 Importamos el content intent
@@ -61,6 +62,17 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.material3.Icon
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.res.painterResource
+
+
+/*
+Para esta actividad vamos a ocupar estos imports
+ */
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 
 
 
@@ -105,6 +117,33 @@ fun Pantalla() {
     var mediaPlayer: MediaPlayer? = null
 
 
+
+    // 1. Variable para saber si debemos mostrar la ventana emergente (Pop-Up)
+    var mostrarDialogo by remember { mutableStateOf(false) }
+
+    // 2. Componente de la Ventana Emergente (Pop-Up / AlertDialog)
+    if (mostrarDialogo) {
+        AlertDialog(
+            onDismissRequest = { mostrarDialogo = false },
+            title = {
+                Text(text = "¡FELICIDADES!")
+            },
+            text = {
+                Text(text = "¡Has ganado un punto!")
+            },
+            confirmButton = {
+                TextButton(onClick = { mostrarDialogo = false }) {
+                    Text("ACEPTAR")
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { mostrarDialogo = false }) {
+                    Text("CANCELAR")
+                }
+            }
+        )
+    }
+
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -112,7 +151,12 @@ fun Pantalla() {
             .verticalScroll(rememberScrollState()),
         verticalArrangement = Arrangement.spacedBy(10.dp) // Espacio entre cada panel
     ) {
-
+        Text(
+            text = "Ringtones",
+            fontSize = 34.sp,
+            fontWeight = FontWeight.Bold,
+            modifier = Modifier.padding(top = 16.dp, bottom = 12.dp)
+        )
         // --- PANEL 1 ---
         Row(
             modifier = Modifier.padding(16.dp),
@@ -147,6 +191,7 @@ fun Pantalla() {
             // 3. Botón Compartir con componente Icon
             OutlinedIconButton(onClick = {
                 compartirAudio(context, "Audio 1")
+                mostrarDialogo = true // <--- bandera activada
             }) {
                 Icon(
                     painter = painterResource(id = R.drawable.share),
