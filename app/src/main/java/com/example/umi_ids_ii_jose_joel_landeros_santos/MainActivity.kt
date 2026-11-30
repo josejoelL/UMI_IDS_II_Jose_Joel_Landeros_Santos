@@ -45,6 +45,25 @@ import android.os.Environment
 import android.provider.MediaStore
 import androidx.annotation.RequiresApi
 
+
+
+
+/*
+Importamos el content intent
+ */
+import android.content.Intent
+import androidx.compose.material3.FilledIconButton
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.OutlinedIconButton
+import androidx.compose.ui.unit.sp
+
+
+import androidx.compose.material3.Icon
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.res.painterResource
+
+
+
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -95,242 +114,516 @@ fun Pantalla() {
     ) {
 
         // --- PANEL 1 ---
-        Row(modifier = Modifier
-            .fillMaxSize()
-            .padding(16.dp)
-            ,
+        Row(
+            modifier = Modifier.padding(16.dp),
             horizontalArrangement = Arrangement.spacedBy(10.dp),
-            ) {
-            Button(onClick = {
-                // 1. Detiene el audio anterior si ya estaba sonando
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            // 1. Botón Play con componente Icon
+            IconButton(onClick = {
                 mediaPlayer?.stop()
                 mediaPlayer?.release()
-
-                // 2. Crea y arranca el nuevo audio
                 mediaPlayer = MediaPlayer.create(context, R.raw.audio1)
                 mediaPlayer?.start()
+            }) {
+                Icon(
+                    painter = painterResource(id = R.drawable.play), // Tu icono en res/drawable
+                    contentDescription = "Reproducir Audio 1"
+                )
+            }
 
-
-            }) { Text("Play") }
             Text("Audio 1")
-            Button(onClick = {
-                guardarAudioEnTelefono(context, R.raw.audio1, "audio1.mp3")
 
-                }) { Text("Descargar") }
+            // 2. Botón Descargar con componente Icon
+            FilledIconButton(onClick = {
+                guardarAudioEnTelefono(context, R.raw.audio1, "audio1.mp3")
+            }) {
+                Icon(
+                    painter = painterResource(id = R.drawable.download),
+                    contentDescription = "Descargar Audio 1"
+                )
+            }
+
+            // 3. Botón Compartir con componente Icon
+            OutlinedIconButton(onClick = {
+                compartirAudio(context, "Audio 1")
+            }) {
+                Icon(
+                    painter = painterResource(id = R.drawable.share),
+                    contentDescription = "Compartir Audio 1"
+                )
+            }
+            // 4. Botón Bluetooth
+            IconButton(onClick = {
+                compartirViaBluetooth(context, "Audio 1")
+            }) {
+                Icon(
+                    painter = painterResource(id = R.drawable.bluetooth),
+                    contentDescription = "Enviar por Bluetooth"
+                )
+            }
         }
+
+
         // --- PANEL 2 ---
-        Row(modifier = Modifier
-            .fillMaxSize()
-            .padding(16.dp)
-            ,
+        Row(
+            modifier = Modifier.padding(16.dp),
             horizontalArrangement = Arrangement.spacedBy(10.dp),
+            verticalAlignment = Alignment.CenterVertically
         ) {
-            Button(onClick = {  // 1. Detiene el audio anterior si ya estaba sonando
+            // 1. Botón Play con componente Icon
+            IconButton(onClick = {
                 mediaPlayer?.stop()
                 mediaPlayer?.release()
-
-                // 2. Crea y arranca el nuevo audio
                 mediaPlayer = MediaPlayer.create(context, R.raw.audio2)
                 mediaPlayer?.start()
-            }) { Text("Play") }
+            }) {
+                Icon(
+                    painter = painterResource(id = R.drawable.play), // Tu icono en res/drawable
+                    contentDescription = "Reproducir Audio 2"
+                )
+            }
+
             Text("Audio 2")
-            Button(onClick = {
+
+            // 2. Botón Descargar con componente Icon
+            FilledIconButton(onClick = {
                 guardarAudioEnTelefono(context, R.raw.audio2, "audio1.mp3")
+            }) {
+                Icon(
+                    painter = painterResource(id = R.drawable.download),
+                    contentDescription = "Descargar Audio 2"
+                )
+            }
 
-
-            }) { Text("Descargar") }
+            // 3. Botón Compartir con componente Icon
+            OutlinedIconButton(onClick = {
+                compartirAudio(context, "Audio 2")
+            }) {
+                Icon(
+                    painter = painterResource(id = R.drawable.share),
+                    contentDescription = "Compartir Audio 2"
+                )
+            }
+            // 4. Botón Bluetooth
+            IconButton(onClick = {
+                compartirViaBluetooth(context, "Audio 2")
+            }) {
+                Icon(
+                    painter = painterResource(id = R.drawable.bluetooth),
+                    contentDescription = "Enviar por Bluetooth"
+                )
+            }
         }
 
         // --- PANEL 3 ---
-        Row(modifier = Modifier
-            .fillMaxSize()
-            .padding(16.dp)
-            ,
+        Row(
+            modifier = Modifier.padding(16.dp),
             horizontalArrangement = Arrangement.spacedBy(10.dp),
+            verticalAlignment = Alignment.CenterVertically
         ) {
-            Button(onClick = {
-                // 1. Detiene el audio anterior si ya estaba sonando
+            // 1. Botón Play con componente Icon
+            IconButton(onClick = {
                 mediaPlayer?.stop()
                 mediaPlayer?.release()
-
-                // 2. Crea y arranca el nuevo audio
                 mediaPlayer = MediaPlayer.create(context, R.raw.audio3)
                 mediaPlayer?.start()
+            }) {
+                Icon(
+                    painter = painterResource(id = R.drawable.play), // Tu icono en res/drawable
+                    contentDescription = "Reproducir Audio 3"
+                )
+            }
 
-            }) { Text("Play") }
             Text("Audio 3")
-            Button(onClick = {
+
+            // 2. Botón Descargar con componente Icon
+            FilledIconButton(onClick = {
                 guardarAudioEnTelefono(context, R.raw.audio3, "audio1.mp3")
+            }) {
+                Icon(
+                    painter = painterResource(id = R.drawable.download),
+                    contentDescription = "Descargar Audio 3"
+                )
+            }
 
-
-            }) { Text("Descargar") }
+            // 3. Botón Compartir con componente Icon
+            OutlinedIconButton(onClick = {
+                compartirAudio(context, "Audio 3")
+            }) {
+                Icon(
+                    painter = painterResource(id = R.drawable.share),
+                    contentDescription = "Compartir Audio 3"
+                )
+            }
+            // 4. Botón Bluetooth
+            IconButton(onClick = {
+                compartirViaBluetooth(context, "Audio 3")
+            }) {
+                Icon(
+                    painter = painterResource(id = R.drawable.bluetooth),
+                    contentDescription = "Enviar por Bluetooth"
+                )
+            }
         }
 
         // --- PANEL 4 ---
-        Row(modifier = Modifier
-            .fillMaxSize()
-            .padding(16.dp)
-            ,
+        Row(
+            modifier = Modifier.padding(16.dp),
             horizontalArrangement = Arrangement.spacedBy(10.dp),
+            verticalAlignment = Alignment.CenterVertically
         ) {
-            Button(onClick = {
-
-                // 1. Detiene el audio anterior si ya estaba sonando
+            // 1. Botón Play con componente Icon
+            IconButton(onClick = {
                 mediaPlayer?.stop()
                 mediaPlayer?.release()
-
-                // 2. Crea y arranca el nuevo audio
                 mediaPlayer = MediaPlayer.create(context, R.raw.audio4)
                 mediaPlayer?.start()
+            }) {
+                Icon(
+                    painter = painterResource(id = R.drawable.play), // Tu icono en res/drawable
+                    contentDescription = "Reproducir Audio 4"
+                )
+            }
 
-
-            }) { Text("Play") }
             Text("Audio 4")
-            Button(onClick = {
+
+            // 2. Botón Descargar con componente Icon
+            FilledIconButton(onClick = {
                 guardarAudioEnTelefono(context, R.raw.audio4, "audio1.mp3")
+            }) {
+                Icon(
+                    painter = painterResource(id = R.drawable.download),
+                    contentDescription = "Descargar Audio 4"
+                )
+            }
 
-
-            }) { Text("Descargar") }
+            // 3. Botón Compartir con componente Icon
+            OutlinedIconButton(onClick = {
+                compartirAudio(context, "Audio 4")
+            }) {
+                Icon(
+                    painter = painterResource(id = R.drawable.share),
+                    contentDescription = "Compartir Audio 4"
+                )
+            }
+            // 4. Botón Bluetooth
+            IconButton(onClick = {
+                compartirViaBluetooth(context, "Audio 4")
+            }) {
+                Icon(
+                    painter = painterResource(id = R.drawable.bluetooth),
+                    contentDescription = "Enviar por Bluetooth"
+                )
+            }
         }
 
         // --- PANEL 5 ---
-        Row(modifier = Modifier
-            .fillMaxSize()
-            .padding(16.dp)
-            ,
+        Row(
+            modifier = Modifier.padding(16.dp),
             horizontalArrangement = Arrangement.spacedBy(10.dp),
+            verticalAlignment = Alignment.CenterVertically
         ) {
-            Button(onClick = {
-                // 1. Detiene el audio anterior si ya estaba sonando
+            // 1. Botón Play con componente Icon
+            IconButton(onClick = {
                 mediaPlayer?.stop()
                 mediaPlayer?.release()
-
-                // 2. Crea y arranca el nuevo audio
                 mediaPlayer = MediaPlayer.create(context, R.raw.audio5)
                 mediaPlayer?.start()
+            }) {
+                Icon(
+                    painter = painterResource(id = R.drawable.play), // Tu icono en res/drawable
+                    contentDescription = "Reproducir Audio 5"
+                )
+            }
 
-            }) { Text("Play") }
             Text("Audio 5")
-            Button(onClick = {
+
+            // 2. Botón Descargar con componente Icon
+            FilledIconButton(onClick = {
                 guardarAudioEnTelefono(context, R.raw.audio5, "audio1.mp3")
+            }) {
+                Icon(
+                    painter = painterResource(id = R.drawable.download),
+                    contentDescription = "Descargar Audio 5"
+                )
+            }
 
-
-            }) { Text("Descargar") }
+            // 3. Botón Compartir con componente Icon
+            OutlinedIconButton(onClick = {
+                compartirAudio(context, "Audio 5")
+            }) {
+                Icon(
+                    painter = painterResource(id = R.drawable.share),
+                    contentDescription = "Compartir Audio 5"
+                )
+            }
+            // 4. Botón Bluetooth
+            IconButton(onClick = {
+                compartirViaBluetooth(context, "Audio 5")
+            }) {
+                Icon(
+                    painter = painterResource(id = R.drawable.bluetooth),
+                    contentDescription = "Enviar por Bluetooth"
+                )
+            }
         }
 
         // --- PANEL 6 ---
-        Row(modifier = Modifier
-            .fillMaxSize()
-            .padding(16.dp)
-            ,
+        Row(
+            modifier = Modifier.padding(16.dp),
             horizontalArrangement = Arrangement.spacedBy(10.dp),
+            verticalAlignment = Alignment.CenterVertically
         ) {
-            Button(onClick = {
-                // 1. Detiene el audio anterior si ya estaba sonando
+            // 1. Botón Play con componente Icon
+            IconButton(onClick = {
                 mediaPlayer?.stop()
                 mediaPlayer?.release()
-
-                // 2. Crea y arranca el nuevo audio
-                mediaPlayer = MediaPlayer.create(context, R.raw.audio7)
+                mediaPlayer = MediaPlayer.create(context, R.raw.audio6)
                 mediaPlayer?.start()
+            }) {
+                Icon(
+                    painter = painterResource(id = R.drawable.play), // Tu icono en res/drawable
+                    contentDescription = "Reproducir Audio 6"
+                )
+            }
 
-
-            }) { Text("Play") }
             Text("Audio 6")
-            Button(onClick = {
-                guardarAudioEnTelefono(context, R.raw.audio7, "audio1.mp3")
 
+            // 2. Botón Descargar con componente Icon
+            FilledIconButton(onClick = {
+                guardarAudioEnTelefono(context, R.raw.audio6, "audio1.mp3")
+            }) {
+                Icon(
+                    painter = painterResource(id = R.drawable.download),
+                    contentDescription = "Descargar Audio 6"
+                )
+            }
 
-            }) { Text("Descargar") }
+            // 3. Botón Compartir con componente Icon
+            OutlinedIconButton(onClick = {
+                compartirAudio(context, "Audio 6")
+            }) {
+                Icon(
+                    painter = painterResource(id = R.drawable.share),
+                    contentDescription = "Compartir Audio 6"
+                )
+            }
+            // 4. Botón Bluetooth
+            IconButton(onClick = {
+                compartirViaBluetooth(context, "Audio 6")
+            }) {
+                Icon(
+                    painter = painterResource(id = R.drawable.bluetooth),
+                    contentDescription = "Enviar por Bluetooth"
+                )
+            }
         }
 
         // --- PANEL 7 ---
-        Row(modifier = Modifier
-            .fillMaxSize()
-            .padding(16.dp)
-            ,
+        Row(
+            modifier = Modifier.padding(16.dp),
             horizontalArrangement = Arrangement.spacedBy(10.dp),
+            verticalAlignment = Alignment.CenterVertically
         ) {
-            Button(onClick = {
-                // 1. Detiene el audio anterior si ya estaba sonando
+            // 1. Botón Play con componente Icon
+            IconButton(onClick = {
                 mediaPlayer?.stop()
                 mediaPlayer?.release()
-
-                // 2. Crea y arranca el nuevo audio
-                mediaPlayer = MediaPlayer.create(context, R.raw.audio8)
+                mediaPlayer = MediaPlayer.create(context, R.raw.audio7)
                 mediaPlayer?.start()
+            }) {
+                Icon(
+                    painter = painterResource(id = R.drawable.play), // Tu icono en res/drawable
+                    contentDescription = "Reproducir Audio 7"
+                )
+            }
 
-            }) { Text("Play") }
             Text("Audio 7")
-            Button(onClick = {
 
-                guardarAudioEnTelefono(context, R.raw.audio8, "audio1.mp3")
+            // 2. Botón Descargar con componente Icon
+            FilledIconButton(onClick = {
+                guardarAudioEnTelefono(context, R.raw.audio7, "audio1.mp3")
+            }) {
+                Icon(
+                    painter = painterResource(id = R.drawable.download),
+                    contentDescription = "Descargar Audio 7"
+                )
+            }
 
-            }) { Text("Descargar") }
+            // 3. Botón Compartir con componente Icon
+            OutlinedIconButton(onClick = {
+                compartirAudio(context, "Audio 7")
+            }) {
+                Icon(
+                    painter = painterResource(id = R.drawable.share),
+                    contentDescription = "Compartir Audio 7"
+                )
+            }
+            // 4. Botón Bluetooth
+            IconButton(onClick = {
+                compartirViaBluetooth(context, "Audio 7")
+            }) {
+                Icon(
+                    painter = painterResource(id = R.drawable.bluetooth),
+                    contentDescription = "Enviar por Bluetooth"
+                )
+            }
         }
 
         // --- PANEL 8 ---
-        Row(modifier = Modifier
-            .fillMaxSize()
-            .padding(16.dp)
-            ,
+        Row(
+            modifier = Modifier.padding(16.dp),
             horizontalArrangement = Arrangement.spacedBy(10.dp),
+            verticalAlignment = Alignment.CenterVertically
         ) {
-            Button(onClick = {
-                // 1. Detiene el audio anterior si ya estaba sonando
+            // 1. Botón Play con componente Icon
+            IconButton(onClick = {
                 mediaPlayer?.stop()
                 mediaPlayer?.release()
-
-                // 2. Crea y arranca el nuevo audio
-                mediaPlayer = MediaPlayer.create(context, R.raw.audio9)
+                mediaPlayer = MediaPlayer.create(context, R.raw.audio8)
                 mediaPlayer?.start()
+            }) {
+                Icon(
+                    painter = painterResource(id = R.drawable.play), // Tu icono en res/drawable
+                    contentDescription = "Reproducir Audio 8"
+                )
+            }
 
-
-            }) { Text("Play") }
             Text("Audio 8")
-            Button(onClick = {
 
-                guardarAudioEnTelefono(context, R.raw.audio9, "audio1.mp3")
+            // 2. Botón Descargar con componente Icon
+            FilledIconButton(onClick = {
+                guardarAudioEnTelefono(context, R.raw.audio8, "audio1.mp3")
+            }) {
+                Icon(
+                    painter = painterResource(id = R.drawable.download),
+                    contentDescription = "Descargar Audio 8"
+                )
+            }
 
-            }) { Text("Descargar") }
+            // 3. Botón Compartir con componente Icon
+            OutlinedIconButton(onClick = {
+                compartirAudio(context, "Audio 8")
+            }) {
+                Icon(
+                    painter = painterResource(id = R.drawable.share),
+                    contentDescription = "Compartir Audio 8"
+                )
+            }
+            // 4. Botón Bluetooth
+            IconButton(onClick = {
+                compartirViaBluetooth(context, "Audio 8")
+            }) {
+                Icon(
+                    painter = painterResource(id = R.drawable.bluetooth),
+                    contentDescription = "Enviar por Bluetooth"
+                )
+            }
         }
 
         // --- PANEL 9 ---
-        Row(modifier = Modifier
-            .fillMaxSize()
-            .padding(16.dp)
-            ,
+        Row(
+            modifier = Modifier.padding(16.dp),
             horizontalArrangement = Arrangement.spacedBy(10.dp),
+            verticalAlignment = Alignment.CenterVertically
         ) {
-            Button(onClick = {
-                // 1. Detiene el audio anterior si ya estaba sonando
+            // 1. Botón Play con componente Icon
+            IconButton(onClick = {
                 mediaPlayer?.stop()
                 mediaPlayer?.release()
-
-                // 2. Crea y arranca el nuevo audio
                 mediaPlayer = MediaPlayer.create(context, R.raw.audio9)
                 mediaPlayer?.start()
+            }) {
+                Icon(
+                    painter = painterResource(id = R.drawable.play), // Tu icono en res/drawable
+                    contentDescription = "Reproducir Audio 9"
+                )
+            }
 
-            }) { Text("Play") }
             Text("Audio 9")
-            Button(onClick = {
 
-                guardarAudioEnTelefono(context, R.raw.audio9, "audio1.mp3")
+            // 2. Botón Descargar con componente Icon
+            FilledIconButton(onClick = {
+                guardarAudioEnTelefono(context, R.raw.audio9, "audio9.mp3")
+            }) {
+                Icon(
+                    painter = painterResource(id = R.drawable.download),
+                    contentDescription = "Descargar Audio 9"
+                )
+            }
 
-            }) { Text("Descargar") }
+            // 3. Botón Compartir con componente Icon
+            OutlinedIconButton(onClick = {
+                compartirAudio(context, "Audio 9")
+            }) {
+                Icon(
+                    painter = painterResource(id = R.drawable.share),
+                    contentDescription = "Compartir Audio 9"
+                )
+            }
+            // 4. Botón Bluetooth
+            IconButton(onClick = {
+                compartirViaBluetooth(context, "Audio 9")
+            }) {
+                Icon(
+                    painter = painterResource(id = R.drawable.bluetooth),
+                    contentDescription = "Enviar por Bluetooth"
+                )
+            }
         }
 
         // --- PANEL 10 ---
-        Row(modifier = Modifier
-            .fillMaxSize()
-            .padding(16.dp)
-            ,
+        Row(
+            modifier = Modifier.padding(16.dp),
             horizontalArrangement = Arrangement.spacedBy(10.dp),
+            verticalAlignment = Alignment.CenterVertically
         ) {
-            Button(onClick = { /* Acción para Play 10 */ }) { Text("Play") }
+            // 1. Botón Play con componente Icon
+            IconButton(onClick = {
+                mediaPlayer?.stop()
+                mediaPlayer?.release()
+                mediaPlayer = MediaPlayer.create(context, R.raw.audio10)
+                mediaPlayer?.start()
+            }) {
+                Icon(
+                    painter = painterResource(id = R.drawable.play), // Tu icono en res/drawable
+                    contentDescription = "Reproducir Audio 10"
+                )
+            }
+
             Text("Audio 10")
-            Button(onClick = { /* Acción para Descargar 10 */ }) { Text("Descargar") }
+
+            // 2. Botón Descargar con componente Icon
+            FilledIconButton(onClick = {
+                guardarAudioEnTelefono(context, R.raw.audio10, "audio10.mp3")
+            }) {
+                Icon(
+                    painter = painterResource(id = R.drawable.download),
+                    contentDescription = "Descargar Audio 10"
+                )
+            }
+
+            // 3. Botón Compartir con componente Icon
+            OutlinedIconButton(onClick = {
+                compartirAudio(context, "Audio 10")
+            }) {
+                Icon(
+                    painter = painterResource(id = R.drawable.share),
+                    contentDescription = "Compartir Audio 10"
+                )
+            }
+            // 4. Botón Bluetooth
+            IconButton(onClick = {
+                compartirViaBluetooth(context, "Audio 10")
+            }) {
+                Icon(
+                    painter = painterResource(id = R.drawable.bluetooth),
+                    contentDescription = "Enviar por Bluetooth"
+                )
+            }
         }
+
     }
 }
 
@@ -371,3 +664,24 @@ fun guardarAudioEnTelefono(context: Context, idAudioRaw: Int, nombreSalida: Stri
     }
 }
 
+fun compartirAudio(context: Context, nombreAudio: String) {
+    val intent = Intent(Intent.ACTION_SEND).apply {
+        type = "text/plain"
+        putExtra(Intent.EXTRA_TEXT, "¡Escucha este audio: $nombreAudio!")
+    }
+    // Abre el menú nativo de Android "Compartir usando..."
+    context.startActivity(Intent.createChooser(intent, "Compartir audio mediante:"))
+}
+
+
+fun compartirViaBluetooth(context: Context, nombreAudio: String) {
+    val intent = Intent(Intent.ACTION_SEND).apply {
+        type = "audio/*" // Le indica a Android que queremos transferir un archivo de audio
+        setPackage("com.android.bluetooth") // Abre directamente el servicio de Bluetooth de Android
+    }
+    try {
+        context.startActivity(Intent.createChooser(intent, "Enviar por Bluetooth:"))
+    } catch (e: Exception) {
+        Toast.makeText(context, "No se pudo abrir la transferencia por Bluetooth", Toast.LENGTH_SHORT).show()
+    }
+}
